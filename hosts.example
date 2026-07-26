@@ -1,0 +1,44 @@
+[RHEL_Development]
+## APPNODE1 e APPNODE2
+10.22.24.20 ansible_user=root ansible_password=trocar-esta-senha
+10.22.24.21 ansible_user=root ansible_password=trocar-esta-senha
+
+[OpenShift_3scale]
+##Dev-Homolog
+#APPNODE3e4
+#10.22.24.184 ansible_user=root ansible_password=trocar-esta-senha
+#10.22.24.185 ansible_user=root ansible_password=trocar-esta-senha
+##Producao
+#APPNODE5e6
+#10.18.3.41 ansible_user=root ansible_password=trocar-esta-senha
+#10.18.3.42 ansible_user=root ansible_password=trocar-esta-senha
+
+[OpenShift_AppNodes]
+##Dev-Homolog
+#APPNODE7e8
+#10.22.24.182 ansible_user=root ansible_password=trocar-esta-senha
+#10.22.24.183 ansible_user=root ansible_password=trocar-esta-senha
+#Producao
+#10.18.3.36 ansible_user=root ansible_password=trocar-esta-senha
+#10.18.3.37 ansible_user=root ansible_password=trocar-esta-senha
+#10.18.3.38 ansible_user=root ansible_password=trocar-esta-senha
+
+
+[OpenShift_InfraNodes]
+###Dev-Homolog
+#10.22.24.136 ansible_user=root ansible_password=trocar-esta-senha
+#10.22.24.137 ansible_user=root ansible_password=trocar-esta-senha
+#10.22.24.253 ansible_user=root ansible_password=trocar-esta-senha
+#10.22.24.254 ansible_user=root ansible_password=trocar-esta-senha
+#10.22.24.160 ansible_user=root ansible_password=trocar-esta-senha
+#10.22.24.161 ansible_user=root ansible_password=trocar-esta-senha
+#10.22.24.163 ansible_user=root ansible_password=trocar-esta-senha
+###Producao
+##10.18.3.34 ansible_user=root ansible_password=trocar-esta-senha
+##10.18.3.35 ansible_user=root ansible_password=trocar-esta-senha
+##10.18.3.31 ansible_user=root ansible_password=trocar-esta-senha
+##10.18.3.32 ansible_user=root ansible_password=trocar-esta-senha
+##10.18.3.33 ansible_user=root ansible_password=trocar-esta-senha
+##10.18.3.39 ansible_user=root ansible_password=trocar-esta-senha
+##10.18.3.40 ansible_user=root ansible_password=trocar-esta-senha
+#

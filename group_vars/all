@@ -1,0 +1,29 @@
+vcenter_host: vcenter-a.example.local
+vcenter_username: SVC_Ansible_Tower@EXAMPLE.LOCAL
+vcenter_password: ""
+
+datacenter: SITE-A
+folder: "/LAB/LINUX"
+hostname: "test_vm_0001"
+template: "base_rhel7"
+datastore: "DATASTORE-A"
+cluster: "CORP-PRD-LINUX"
+annotation: "Criado via Ansible"
+
+#hardware
+memory_mb: 4096
+cpu: 2
+#Lista de discos
+disk:
+  - size_gb: 60
+
+#Network
+vlan: "ID26-DEV-SITE-A-10.22.26.0"
+ip: "10.22.26.10"
+netmask: "255.255.255.0"
+gateway: "10.22.26.1"
+domain: example.local
+dns_servers:
+  - 10.18.0.155
+  - 10.18.0.156
+  - 10.18.0.119

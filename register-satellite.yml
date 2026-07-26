@@ -1,0 +1,225 @@
+---
+- hosts: RHEL_Development
+  gather_facts: yes 
+  tasks:
+
+  - name: Verifica se o server esta registrado
+    shell: "yum repolist"
+    register: subscription
+    ignore_errors: yes
+    become: yes
+
+  - debug:
+      msg: "{{subscription.stdout_lines}}" 
+
+  - name: remove all
+    shell: subscription-manager remove --all
+    ignore_errors: yes
+ 
+  - name: clean
+    shell: subscription-manager clean
+    ignore_errors: yes
+    
+  - name: unregister
+    shell: subscription-manager unregister
+    ignore_errors: yes
+
+  - name: install katello-ca-consumer
+    yum:
+      name: http://satellite01.example.local/pub/katello-ca-consumer-latest.noarch.rpm
+      state: present
+    become: yes
+
+  # - name: Instalação Katello-Agent
+  #   yum:
+  #     name: katello-agent
+  #   when: ansible_facts['distribution'] == 'RedHat'
+  #   ignore_errors: true
+
+  - name: Update the consumed subscriptions from the previous example (remove Red Hat Virtualization subscription)
+    redhat_subscription:
+      activationkey: "Development"
+      org_id: EXAMPLE
+      # release: "7Server"
+      state: present
+    register: satellite_return  
+    ignore_errors: yes
+    become: yes
+
+  - debug:
+      msg: "{{satellite_return}}"
+
+- hosts: RHEL
+  gather_facts: yes 
+  tasks:
+
+  - name: Verifica se o server esta registrado
+    shell: "yum repolist"
+    register: subscription
+    ignore_errors: yes
+    become: yes
+
+  - debug:
+      msg: "{{subscription.stdout_lines}}" 
+
+  - name: remove all
+    shell: subscription-manager remove --all
+    ignore_errors: yes
+ 
+  - name: clean
+    shell: subscription-manager clean
+    ignore_errors: yes
+    
+  - name: unregister
+    shell: subscription-manager unregister
+    ignore_errors: yes
+
+  - name: install katello-ca-consumer
+    yum:
+      name: http://satellite01.example.local/pub/katello-ca-consumer-latest.noarch.rpm
+      state: present
+    become: yes
+
+  - name: Update the consumed subscriptions from the previous example (remove Red Hat Virtualization subscription)
+    redhat_subscription:
+      activationkey: "3Scale,Development"
+      org_id: EXAMPLE
+      # release: "7Server"
+      state: present
+    register: satellite_return  
+    ignore_errors: yes
+    become: yes
+
+  - debug:
+      msg: "{{satellite_return}}" 
+
+
+- hosts: OpenShift_AppNodes
+  gather_facts: yes 
+  tasks:
+
+  - name: Verifica se o server esta registrado
+    shell: "yum repolist"
+    register: subscription
+    ignore_errors: yes
+    become: yes
+
+  - debug:
+      msg: "{{subscription.stdout_lines}}" 
+
+  - name: remove all
+    shell: subscription-manager remove --all
+    ignore_errors: yes
+ 
+  - name: clean
+    shell: subscription-manager clean
+    ignore_errors: yes
+    
+  - name: unregister
+    shell: subscription-manager unregister
+    ignore_errors: yes
+
+  - name: install katello-ca-consumer
+    yum:
+      name: http://satellite01.example.local/pub/katello-ca-consumer-latest.noarch.rpm
+      state: present
+    become: yes
+
+  - name: Update the consumed subscriptions from the previous example (remove Red Hat Virtualization subscription)
+    redhat_subscription:
+      activationkey: "OpenShift_3_11_AppNode"
+      org_id: EXAMPLE
+      state: present
+    register: satellite_return  
+    ignore_errors: yes
+    become: yes
+
+  - debug:
+      msg: "{{satellite_return}}"
+
+
+- hosts: OpenShift_InfraNodes
+  gather_facts: yes 
+  tasks:
+
+  - name: Verifica se o server esta registrado
+    shell: "yum repolist"
+    register: subscription
+    ignore_errors: yes
+    become: yes
+
+  - debug:
+      msg: "{{subscription.stdout_lines}}" 
+
+  - name: remove all
+    shell: subscription-manager remove --all
+    ignore_errors: yes
+ 
+  - name: clean
+    shell: subscription-manager clean
+    ignore_errors: yes
+    
+  - name: unregister
+    shell: subscription-manager unregister
+    ignore_errors: yes
+
+  - name: install katello-ca-consumer
+    yum:
+      name: http://satellite01.example.local/pub/katello-ca-consumer-latest.noarch.rpm
+      state: present
+    become: yes
+
+  - name: Update the consumed subscriptions from the previous example (remove Red Hat Virtualization subscription)
+    redhat_subscription:
+      activationkey: "OpenShift_3_11_InfraNode"
+      org_id: EXAMPLE
+      state: present
+    register: satellite_return  
+    ignore_errors: yes
+    become: yes
+
+  - debug:
+      msg: "{{satellite_return}}"      
+
+- hosts: OpenShift_3scale
+  gather_facts: yes 
+  tasks:
+
+  - name: Verifica se o server esta registrado
+    shell: "yum repolist"
+    register: subscription
+    ignore_errors: yes
+    become: yes
+
+  - debug:
+      msg: "{{subscription.stdout_lines}}" 
+
+  - name: remove all
+    shell: subscription-manager remove --all
+    ignore_errors: yes
+ 
+  - name: clean
+    shell: subscription-manager clean
+    ignore_errors: yes
+    
+  - name: unregister
+    shell: subscription-manager unregister
+    ignore_errors: yes
+
+  - name: install katello-ca-consumer
+    yum:
+      name: http://satellite01.example.local/pub/katello-ca-consumer-latest.noarch.rpm
+      state: present
+    become: yes
+
+  - name: Update the consumed subscriptions from the previous example (remove Red Hat Virtualization subscription)
+    redhat_subscription:
+      activationkey: "3Scale"
+      org_id: EXAMPLE
+      state: present
+    register: satellite_return  
+    ignore_errors: yes
+    become: yes
+
+  - debug:
+      msg: "{{satellite_return}}"
